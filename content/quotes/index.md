@@ -5,6 +5,7 @@ Random quotes from books, movies, tv shows, or else.
 - "Six.", "Six what?", "Six questions since you walked through that door. Soon you'll have to start being the man with the answers.", "Why?", "Seven." - **Polly, John, Peaky Blinders**
 - Yeah, but your scientists were so preoccupied with whether they could, they didn’t stop to think if they should. - **Mr. Malcom, Jurassic Park**
 - The idea of a machine that thinks and feels and cares has fascinated and tantalized and frightened and titillated humans for as long as we've had technology, and that plus the familiar cultural deference given to things that are large, rich, and loud has created an oddly abstracted discourse around AI -- one that is extremely attentive to all its promised possibilities and pathologically patient with the goofy results that repeatedly surface instead. - **David Roth, [The Future Is Too Easy](https://defector.com/the-future-is-too-easy)**
+- She's life, and I'm about to leave it. - **Chris, [Wild Horse Nine](https://letterboxd.com/film/wild-horse-nine/)** 
 
 ---
 
