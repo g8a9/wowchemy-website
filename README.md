@@ -1,44 +1,141 @@
-<p align="center"><a href="https://wowchemy.com/templates/" target="_blank" rel="noopener"><img src="https://wowchemy.com/uploads/readmes/academic_logo_200px.png" alt="Hugo Academic Template for Wowchemy Website Builder"></a></p>
+# gattanasio.cc
 
-# Academic Template for [Hugo](https://github.com/gohugoio/hugo)
+Source of [gattanasio.cc](https://gattanasio.cc), the academic website of Giuseppe Attanasio. It is a [Hugo](https://gohugo.io) site using the Wowchemy Academic theme (v5.3.0), hosted on Netlify and served through Cloudflare.
 
-The Hugo **Academic Resumé Template** empowers you to create your job-winning online resumé and showcase your academic publications.
+- [How the site is served](#how-the-site-is-served)
+- [Repository layout](#repository-layout)
+- [Local preview](#local-preview)
+- [Usage and click tracking](#usage-and-click-tracking)
+- [Search and SEO](#search-and-seo)
+- [Credits](#credits)
 
-[Check out the latest demo](https://academic-demo.netlify.app/) of what you'll get in less than 10 minutes, or [view the showcase](https://wowchemy.com/user-stories/).
+## How the site is served
 
-[**Wowchemy**](https://wowchemy.com) makes it easy to create a beautiful website for free. Edit your site in Markdown, Jupyter, or RStudio (via Blogdown), generate it with Hugo, and deploy with GitHub or Netlify. Customize anything on your site with widgets, themes, and language packs.
+```text
+push to master  →  Netlify builds and hosts  →  Cloudflare DNS and proxy  →  visitor
+```
 
-- 👉 [**Get Started**](https://wowchemy.com/templates/)
-- 📚 [View the **documentation**](https://wowchemy.com/docs/)
-- 💬 [Chat with the **Wowchemy community**](https://discord.gg/z8wNYzb) or [**Hugo community**](https://discourse.gohugo.io)
-- 🐦 Twitter: [@wowchemy](https://twitter.com/wowchemy) [@GeorgeCushen](https://twitter.com/GeorgeCushen) [#MadeWithWowchemy](https://twitter.com/search?q=(%23MadeWithWowchemy%20OR%20%23MadeWithAcademic)&src=typed_query)
-- 💡 [Request a **feature** or report a **bug** for _Wowchemy_](https://github.com/wowchemy/wowchemy-hugo-modules/issues)
-- ⬆️ **Updating Wowchemy?** View the [Update Guide](https://wowchemy.com/docs/guide/update/) and [Release Notes](https://wowchemy.com/updates/)
+- **Netlify** builds with Hugo 0.87.0 and publishes `public/`, as set in [netlify.toml](netlify.toml). A push to `master` is live in about a minute.
+- **Cloudflare** manages DNS and proxies the traffic. `http://` and `www.` redirect to `https://gattanasio.cc`.
 
-## Crowd-funded open-source software
+Cloudflare changes some of what visitors receive, so the repository alone does not show everything on the live site:
 
-To help us develop this template and software sustainably under the MIT license, we ask all individuals and businesses that use it to help support its ongoing maintenance and development via sponsorship.
+| Change | Detail |
+|---|---|
+| Web Analytics script | Injected for visitors outside the EU (see below) |
+| Email obfuscation | Adds a script that decodes email addresses in the browser |
+| `robots.txt` | Prepends a managed block that disallows AI training crawlers, and also Baiduspider and PetalBot (search crawlers for Baidu and Petal Search) |
 
-### [❤️ Click here to unlock rewards with sponsorship](https://wowchemy.com/plans/)
+## Repository layout
 
-## Ecosystem
+| Path | Contents |
+|---|---|
+| `content/` | Home sections, publications, talks, projects, posts and other pages |
+| `config/_default/` | Site settings (`config.yaml`), menus and theme parameters (`params.yaml`) |
+| `layouts/partials/custom_head.html` | Visitor counter and click tracking |
+| `static/uploads/` | CV and other PDFs |
+| `netlify.toml` | Build settings |
+| `go.mod` | The theme, pulled in as a Hugo module (no copy lives in this repository) |
 
-* **[Hugo Academic CLI](https://github.com/wowchemy/hugo-academic-cli):** Automatically import publications from BibTeX
+## Local preview
 
-[![Screenshot](https://raw.githubusercontent.com/wowchemy/wowchemy-hugo-modules/main/academic.png)](https://wowchemy.com)
+Netlify uses Hugo **0.87.0**. Use that version locally, with Go installed so Hugo can fetch the theme:
 
-## Demo image credits
+```bash
+hugo server --disableFastRender
+```
 
-- [Open book](https://unsplash.com/photos/J4kK8b9Fgj8)
-- [Course](https://unsplash.com/photos/JKUTrJ4vK00)
+`view.sh` also passes `--i18n-warnings`, which newer Hugo versions reject (checked with 0.170.0). Building this theme with a newer Hugo has not been tried.
 
-## Latest news
-<!--START_SECTION:news-->
-* [Hugo vs Quarto: Which One is Better for 2023?](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;hugo-vs-quarto&#x2F;)
-* [Easily make an academic CV website to get more cites and grow your audience 🚀](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;easily-make-academic-website&#x2F;)
-* [What&#39;s new in v5.2?](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;whats-new-in-v5.2&#x2F;)
-* [What&#39;s new in v5.1?](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;whats-new-in-v5.1&#x2F;)
-* [Version 5.0 (February 2021)](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;version-5.0-february-2021&#x2F;)
-<!--END_SECTION:news-->
+The visitor counter does not load under `hugo server`.
 
-[![Analytics](https://ga-beacon.appspot.com/UA-78646709-2/starter-academic/readme?pixel)](https://github.com/igrigorik/ga-beacon)
+## Usage and click tracking
+
+### Overview
+
+| Tool | What it tells you | How it collects | Where to look |
+|---|---|---|---|
+| GoatCounter | Page views, referrers, browsers, location, screen size, PDF clicks | Script in the page head | [g8a9.goatcounter.com](https://g8a9.goatcounter.com) |
+| Cloudflare Web Analytics | Page views, visits, page performance | Script injected by Cloudflare, not for EU visitors | Cloudflare → Web Analytics → `gattanasio.cc` |
+| Cloudflare traffic analytics | Requests, visitors by IP address, countries; bots included | At Cloudflare's edge, no script. No per-URL breakdown on the Free plan | Cloudflare → `gattanasio.cc` → Analytics |
+| Google Search Console | Search queries, impressions, clicks, indexing | Google Search data, no script | [Search Console](https://search.google.com/search-console), property `gattanasio.cc` |
+| Netlify Web Analytics | Server-side page views | Netlify server logs, only if enabled | Not checked whether it is enabled; see the Netlify dashboard |
+
+How far back the data goes:
+
+- **GoatCounter:** set by "Data retention in days" in the site settings (`0` means never delete).
+- **Cloudflare Web Analytics:** six months.
+- **Search Console:** 16 months.
+
+GoatCounter and Cloudflare Web Analytics both count visitors outside the EU, so do not add their numbers together.
+
+### GoatCounter: pages and clicks
+
+| Setting | Where |
+|---|---|
+| Site code | `marketing.goatcounter` in [params.yaml](config/_default/params.yaml), currently `g8a9`. An empty value turns the counter off. |
+| Script | [custom_head.html](layouts/partials/custom_head.html), which the theme includes in the page head |
+| When it loads | Production builds only |
+
+**Page views** are recorded automatically by GoatCounter's `count.js`.
+
+**PDF clicks** are recorded as events by a short script in `custom_head.html`. It matches links whose path ends in `.pdf` (any letter case) and arXiv `/pdf/` links. Left and middle clicks count; right clicks do not.
+
+Events are named after the file, without any query string or `#fragment`:
+
+| Link clicked | Event name |
+|---|---|
+| `/uploads/cv.pdf` (a file on this site) | `uploads/cv.pdf` |
+| `https://arxiv.org/pdf/2108.08688.pdf` (another site) | `arxiv.org/pdf/2108.08688.pdf` |
+
+To record clicks on some other link, add `data-goatcounter-click="a-name"` to its `<a>` element.
+
+**Not counted:**
+
+- A PDF opened directly from another website, a search result or an email, because no page script runs.
+- Links that lead to an abstract or publisher page instead of a PDF. This currently applies to `2022-diachronic`, `2022-ferret` and `2022-contrastive-language-vision-fashion-concepts`.
+- Other outbound links.
+- Visitors whose ad blocker stops the script.
+- `/admin/` and `/slides/example/`, which do not load the counter.
+
+Netlify deploy previews are also production builds, so visits to them are likely counted (not tested).
+
+**Excluding your own visits:** open `https://gattanasio.cc/#toggle-goatcounter` once in each browser you use.
+
+### Checking that tracking works
+
+Do this after changing `custom_head.html` or updating the theme. Use a browser with no ad blocker that you have *not* excluded with the toggle above.
+
+1. Open the site with the developer tools' Network tab showing. Look for a request to `g8a9.goatcounter.com/count`.
+2. Click **CV** in the menu.
+3. In the GoatCounter dashboard, the visit and the `uploads/cv.pdf` event should appear within about 10 seconds.
+
+### Cloudflare Web Analytics
+
+It uses automatic setup, set to **Enable, excluding visitor data in the EU** (as of 2026-12-01). Nothing in this repository controls it. To change or disable it, go to Cloudflare → Web Analytics → `gattanasio.cc` → Manage site.
+
+### Privacy
+
+- GoatCounter and Cloudflare state that their analytics use no cookies.
+- The theme can also load Google Analytics or Microsoft Clarity from the `marketing` settings. Both set cookies, and the theme's cookie banner (`privacy_pack`) is only a notice: it does not hold them back until a visitor agrees.
+- Besides the analytics services, visitors' browsers contact Google Fonts, Gravatar, cdnjs and, on the home page, Netlify Identity. The demo slide deck at `/slides/example/` also loads files from jsDelivr.
+
+## Search and SEO
+
+**Search Console**
+
+- The `gattanasio.cc` domain property was verified on 2026-12-01 with a `google-site-verification` TXT record on the root domain in Cloudflare DNS. **Keep that record**, or verification is lost.
+- `https://gattanasio.cc/sitemap.xml` was submitted the same day. Hugo regenerates it on every build.
+- Right after submission the Sitemaps report said "Couldn't fetch", although the file loaded and Google's live URL test passed. If it still says so after a few days, resubmit it.
+
+**What the theme provides:** meta description, Open Graph and Twitter card tags, canonical URL, RSS, `sitemap.xml` and JSON-LD structured data.
+
+**Known gaps:**
+
+- The home page title is only "Giuseppe's Website".
+- `description` in `params.yaml` is empty, so the home page description falls back to the author's role.
+- The home page's structured data describes a `WebSite`, not a `Person`.
+
+## Credits
+
+Started from the Wowchemy Hugo Academic template. MIT License, copyright George Cushen; see [LICENSE.md](LICENSE.md).
