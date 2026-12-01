@@ -1,0 +1,27 @@
+{{/* GoatCounter visitor statistics (https://www.goatcounter.com).
+     Nothing loads until marketing.goatcounter in params.yaml holds your site code,
+     and nothing loads in local `hugo server` previews. */}}
+{{ with site.Params.marketing.goatcounter }}
+  {{ if hugo.IsProduction }}
+    <script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script>
+      // count.js records page views. This also records clicks on PDF links (CV, papers, slides).
+      (function () {
+        function countPdfClick(event) {
+          var link = event.target.closest && event.target.closest('a[href]');
+          if (!link || !window.goatcounter || !window.goatcounter.count) return;
+          // auxclick also fires for the right button, but only the middle button opens the link.
+          if (event.type === 'auxclick' && event.button !== 1) return;
+          var isPdf = /\.pdf$/i.test(link.pathname) ||
+            (link.hostname === 'arxiv.org' && link.pathname.indexOf('/pdf/') === 0);
+          if (!isPdf) return;
+          // GoatCounter event names must not start with a slash.
+          var name = link.host === window.location.host ? link.pathname.slice(1) : link.host + link.pathname;
+          window.goatcounter.count({ path: name, title: name, event: true });
+        }
+        document.addEventListener('click', countPdfClick);
+        document.addEventListener('auxclick', countPdfClick);
+      })();
+    </script>
+  {{ end }}
+{{ end }}

@@ -150,6 +150,7 @@ marketing:
   google_site_verification: ''
   baidu_site_verification: ''
   baidu_tongji: ''
+  goatcounter: 'g8a9' # Your site code: the MYCODE in https://MYCODE.goatcounter.com
 cms:
   branch: master
   local_backend: false
